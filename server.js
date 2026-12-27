@@ -53,7 +53,7 @@ app.post("/telegram/webhook", async (req, res) => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         chat_id: message.chat.id,
-        text: "Для тебе\nhttps://t.me/GiftKvitochkaApp_bot?startapp=gift",
+        text: "Для тебе",
         reply_markup: { inline_keyboard: [[{
           text: "Відкрити",
           web_app: { url: webAppUrl },
