@@ -11,6 +11,7 @@ const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.json({ limit: "64kb" }));
+app.use(express.static(path.join(root, "public")));
 app.use(express.static(root));
 
 app.post("/telegram/webhook", async (req, res) => {
@@ -30,9 +31,9 @@ app.post("/telegram/webhook", async (req, res) => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         chat_id: message.chat.id,
-        text: "Для тебе — маленький квітковий сад, зібраний із символів 🌷",
+        text: "Для тебе",
         reply_markup: { inline_keyboard: [[{
-          text: "Відкрити квіткову історію",
+          text: "Відкрити",
           web_app: { url: webAppUrl },
         }]] },
       }),
