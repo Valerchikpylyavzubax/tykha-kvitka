@@ -11,7 +11,7 @@ const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.json({ limit: "64kb" }));
-app.use(express.static(path.join(root, "public")));
+app.use(express.static(root));
 
 app.post("/telegram/webhook", async (req, res) => {
   if (webhookSecret && req.get("x-telegram-bot-api-secret-token") !== webhookSecret) {
