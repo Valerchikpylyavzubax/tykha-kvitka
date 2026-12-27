@@ -14,6 +14,28 @@ app.use(express.json({ limit: "64kb" }));
 app.use(express.static(path.join(root, "public")));
 app.use(express.static(root));
 
+async function configureBotMenu() {
+  if (!botToken || !webAppUrl) return;
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${botToken}/setChatMenuButton`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        menu_button: {
+          type: "web_app",
+          text: "Відкрити",
+          web_app: { url: webAppUrl },
+        },
+      }),
+    });
+    if (!response.ok) console.error("Telegram setChatMenuButton failed:", await response.text());
+  } catch (error) {
+    console.error("Could not configure Telegram menu button:", error);
+  }
+}
+
+configureBotMenu();
+
 app.post("/telegram/webhook", async (req, res) => {
   if (webhookSecret && req.get("x-telegram-bot-api-secret-token") !== webhookSecret) {
     return res.sendStatus(403);
@@ -31,7 +53,7 @@ app.post("/telegram/webhook", async (req, res) => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         chat_id: message.chat.id,
-        text: "Для тебе",
+        text: "Для тебе\nhttps://t.me/GiftKvitochkaApp_bot?startapp=gift",
         reply_markup: { inline_keyboard: [[{
           text: "Відкрити",
           web_app: { url: webAppUrl },
